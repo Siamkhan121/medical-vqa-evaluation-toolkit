@@ -152,5 +152,44 @@ def _demo() -> None:
     print("answer distribution:", dict(answer_distribution(full)))
 
 
+def left_right_consistency(
+    original_predictions: Sequence[str],
+    mirrored_predictions: Sequence[str],
+) -> float:
+    """Share of laterality answers that flip correctly under mirroring.
+
+    A counterfactual check for left/right questions: when the image is
+    mirrored, a prediction that used laterality should swap sides, so
+    "left" should become "right" and "left lung" should become
+    "right lung". Answers that repeat the original side, or change to
+    something unrelated, count as inconsistent.
+
+    Only pairs whose original prediction contains the token "left" or
+    "right" are scored; other answers carry no laterality to flip.
+    Comparison uses the same normalisation as the other checks in this
+    module. Raises ValueError if the sequences differ in length, are
+    empty, or contain no left/right answers to score.
+
+    Note: mirroring is only a valid counterfactual when laterality
+    markers and anatomy make the mirrored image clinically
+    interpretable; see docs/evaluation_protocol.md.
+    """
+    _check_same_length(original_predictions, mirrored_predictions)
+    swap = {"left": "right", "right": "left"}
+    scored = 0
+    consistent = 0
+    for original, mirrored in zip(original_predictions, mirrored_predictions):
+        tokens = _normalise(original).split()
+        if not any(token in swap for token in tokens):
+            continue
+        scored += 1
+        expected = " ".join(swap.get(token, token) for token in tokens)
+        if _normalise(mirrored) == expected:
+            consistent += 1
+    if scored == 0:
+        raise ValueError("No left/right answers to score.")
+    return consistent / scored
+
+
 if __name__ == "__main__":
     _demo()
