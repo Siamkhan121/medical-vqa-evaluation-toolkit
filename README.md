@@ -44,9 +44,9 @@ Additional open Vision-Language Models may be added for comparison as the toolki
 - **Blank image test** — replace the image with a blank image and measure how often the answer stays the same.
 - **Counterfactual image test** — pair the question with a different image and check whether the answer changes appropriately.
 - **Question-only baseline** — run the model with no image; a small gap versus the full model suggests language bias.
-- **Left/right consistency** — check agreement on paired questions that differ only in left/right wording.
+- **Left/right consistency** — check whether laterality answers flip correctly when the image is mirrored (for example, "left lung" should become "right lung").
 
-Initial implementations of accuracy, balanced accuracy, question-only comparison, and blank-image consistency summaries live in `src/evaluation_checks.py`.
+Initial implementations of accuracy, balanced accuracy, question-only comparison, blank-image consistency, and left/right consistency live in `src/evaluation_checks.py`, with unit tests in `tests/test_evaluation_checks.py`. The full, question-only, blank-image, and counterfactual conditions, and how to interpret them together, are described in `docs/evaluation_protocol.md`.
 
 ## Repository structure
 
@@ -55,9 +55,21 @@ medical-vqa-evaluation-toolkit/
 ├── README.md
 ├── LICENSE
 ├── requirements.txt
-└── src/
-    └── evaluation_checks.py
+├── docs/
+│   └── evaluation_protocol.md   # blank / counterfactual / question-only protocol
+├── examples/
+│   └── sample_predictions.csv   # synthetic example rows only (see below)
+├── src/
+│   └── evaluation_checks.py     # evaluation check implementations and demo
+└── tests/
+    └── test_evaluation_checks.py
 ```
+
+## Examples
+
+`examples/sample_predictions.csv` shows the intended shape for recording predictions: one row per question per condition, with `question_id`, `question`, `reference_answer`, `condition` (`full`, `question_only`, or `blank_image`), `prediction`, and `data_source` columns.
+
+> **Synthetic data only.** Every row is labelled `data_source=synthetic_example_only`. The questions, reference answers, and predictions are invented to illustrate the format. They are not real patient data, not model outputs, and not experimental results, and no metric computed from this file should be reported as a finding.
 
 ## Getting started
 
@@ -66,16 +78,28 @@ pip install -r requirements.txt
 python src/evaluation_checks.py
 ```
 
-Running the module directly prints a small demo on synthetic sample data. The sample numbers illustrate the output format only; they are not experimental results.
+Running the module directly prints a small demo on synthetic sample data. The sample numbers illustrate the output format only; they are not experimental results. The current evaluation checks use only the Python standard library.
+
+Run the unit tests:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Then read `docs/evaluation_protocol.md` for the evaluation conditions and interpretation cautions, and inspect `examples/sample_predictions.csv` for the synthetic prediction format.
 
 ## Roadmap
 
+- [x] Initial evaluation checks (accuracy, balanced accuracy, question-only, blank image)
+- [x] Left/right consistency check
+- [x] Tests for the evaluation checks
+- [x] Evaluation protocol document (blank, counterfactual, and question-only conditions)
+- [x] Synthetic sample predictions example
 - [ ] Dataset loaders with documented splits and answer normalisation
 - [ ] Qwen2.5-VL inference wrapper (full image, blank image, and question-only modes)
-- [ ] Counterfactual image pairing and left/right consistency checks
+- [ ] Counterfactual image pairing checks beyond left/right mirroring
 - [ ] Per-question-type and per-answer-type breakdowns
 - [ ] Result tables and plots generated from saved predictions
-- [ ] Tests for the evaluation checks
 
 ## Connect
 
