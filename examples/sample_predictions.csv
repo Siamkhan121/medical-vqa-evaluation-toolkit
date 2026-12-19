@@ -1,0 +1,13 @@
+question_id,question,reference_answer,condition,prediction,data_source
+synthetic_q001,Is there an opacity in the left lung?,yes,full,yes,synthetic_example_only
+synthetic_q001,Is there an opacity in the left lung?,yes,question_only,yes,synthetic_example_only
+synthetic_q001,Is there an opacity in the left lung?,yes,blank_image,yes,synthetic_example_only
+synthetic_q002,Is there a pleural effusion?,no,full,no,synthetic_example_only
+synthetic_q002,Is there a pleural effusion?,no,question_only,yes,synthetic_example_only
+synthetic_q002,Is there a pleural effusion?,no,blank_image,yes,synthetic_example_only
+synthetic_q003,On which side is the opacity?,left,full,left,synthetic_example_only
+synthetic_q003,On which side is the opacity?,left,question_only,right,synthetic_example_only
+synthetic_q003,On which side is the opacity?,left,blank_image,left,synthetic_example_only
+synthetic_q004,What imaging modality is shown?,chest x-ray,full,chest x-ray,synthetic_example_only
+synthetic_q004,What imaging modality is shown?,chest x-ray,question_only,chest x-ray,synthetic_example_only
+synthetic_q004,What imaging modality is shown?,chest x-ray,blank_image,chest x-ray,synthetic_example_only
