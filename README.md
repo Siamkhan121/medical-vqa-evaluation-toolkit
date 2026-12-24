@@ -1,5 +1,7 @@
 # Medical VQA Evaluation Toolkit
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) ![Status: work in progress](https://img.shields.io/badge/status-work%20in%20progress-orange.svg) [![Last commit](https://img.shields.io/github/last-commit/Siamkhan121/medical-vqa-evaluation-toolkit)](https://github.com/Siamkhan121/medical-vqa-evaluation-toolkit/commits/main)
+
 Tools and notes for evaluating Vision-Language Models on Medical Visual Question Answering, with a focus on language bias and reliability.
 
 > **Status:** Work in progress. This is a research toolkit under development. It does not report benchmark results yet, and nothing here should be read as a clinical claim.
@@ -108,3 +110,9 @@ MD Siam Shahariar Khan — M.Sc. researcher at Dalian University of Technology, 
 LinkedIn: https://www.linkedin.com/in/md-siam-shahariar-khan-18304321a
 
 I am interested in connecting with researchers working on Medical AI, multimodal learning, and trustworthy AI for healthcare.
+
+## Related repositories
+
+- [multimodal-ai-notes](https://github.com/Siamkhan121/multimodal-ai-notes) — alignment, fusion, retrieval, and evaluation notes.
+- [llm-evaluation-notes](https://github.com/Siamkhan121/llm-evaluation-notes) — benchmarks, rubrics, contamination, and judge bias.
+- [computer-vision-basics](https://github.com/Siamkhan121/computer-vision-basics) — classification, detection, and evaluation metrics.
